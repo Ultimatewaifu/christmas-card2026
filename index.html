@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas and a Happy New year! 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b3b36 0%, #0d1f1c 50%, #070e0d 100%);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: #fff;
+      padding: 20px;
+    }
+
+    /* Snow Canvas */
+    #snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Card Container */
+    .card-scene {
+      position: relative;
+      z-index: 2;
+      width: 340px;
+      height: 460px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .card.is-open {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid rgba(255, 215, 0, 0.45);
+    }
+
+    /* Front of the Card */
+    .card-front {
+      background: linear-gradient(145deg, #a61c28, #6b0f18);
+    }
+
+    .tree {
+      font-size: 72px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.6));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .card-front h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.6rem;
+      color: #ffd700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .card-front p {
+      font-size: 0.95rem;
+      color: #ffecec;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 24px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      color: #ffd700;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 18px;
+      border-radius: 30px;
+      animation: pulse 2s infinite;
+    }
+
+    /* Inside / Back of the Card */
+    .card-inside {
+      background: linear-gradient(145deg, #fffdf8, #f7efe1);
+      color: #2c2c2c;
+      transform: rotateY(180deg);
+      justify-content: space-between;
+    }
+
+    .card-inside h2 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2rem;
+      color: #9e1b24;
+      margin-top: 10px;
+    }
+
+    .message {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #3a3a3a;
+      padding: 0 6px;
+    }
+
+    .signature {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.6rem;
+      color: #1b4d3e;
+      margin-bottom: 10px;
+    }
+
+    .ornaments {
+      font-size: 1.4rem;
+      letter-spacing: 8px;
+    }
+
+    .hint-below {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow"></canvas>
+
+  <div class="card-scene" id="cardScene">
+    <div class="card" id="card">
+     
+      <!-- Front Cover -->
+      <div class="card-face card-front">
+        <div class="tree">🎄</div>
+        <h1>Merry<br>Christmas!</h1>
+        <p>Wishing you warmth, joy, and magic this season.</p>
+        <div class="tap-hint">Tap to open ✨</div>
+      </div>
+
+      <!-- Inside Message -->
+      <div class="card-face card-inside">
+        <div class="ornaments">✨ ❄️ ✨</div>
+        <h2>To My little Family</h2>
+        <p class="message">
+          May your holidays be filled with laughter, cozy moments, good food, and the people you love most. Thank you for making this year brighter—here's to an amazing year ahead!
+        </p>
+        <div>
+          <p class="signature">Coded With love by,<br>Cleo</p>
+        </div>
+        <div class="ornaments">🎁 🔔 🎁</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hint-below">Click the card to flip it open & closed</div>
+
+  <script>
+    // Flip Card Logic
+    const cardScene = document.getElementById('cardScene');
+    const card = document.getElementById('card');
+
+    cardScene.addEventListener('click', () => {
+      card.classList.toggle('is-open');
+    });
+
+    // Snowfall Animation
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const snowflakes = Array.from({ length: 80 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1,
+      speed: Math.random() * 1.2 + 0.4,
+      drift: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.6 + 0.3
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      snowflakes.forEach(f => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+  </script>
+</body>
+</html>
